@@ -5,6 +5,8 @@ This text does not appear at the published wiki.
 
 v01 10-15-2023 posted first draft
 
+v02 10-15-2023 added 2 wiring images from @texasdiaz
+
 -->
 
 ## Introduction
@@ -23,17 +25,20 @@ HuskyLens is **not a USB webcam**, and **does not use** the FTC [VisionPortal](h
 
 You will need a **custom adapter cable** to connect the HuskyLens to an I2C port on a REV Control Hub or Expansion Hub.  The 4 wires/pins of the HuskyLens connector are not in the same order/position as the 4 pins on the REV Hub.
 
-Three of the wires have **the same color** as wires in the REV sensor cable.  Your custom cable should connect **red to red**, **black to black**, and **blue to blue**.  This leaves only the HuskyLens **green wire**; connect it to the REV **white wire**.  That's it!
+Three of the wires have **the same color** as wires in the REV sensor cable.  Your custom cable should connect **red to red**, **black to black**, and **blue to blue**.  This leaves only the HuskyLens **green wire**; connect it to the REV **white wire**.  <i>Simple!</i>
 
-This tutorial does not cover the (many) ways to:
+This tutorial does **not** cover the (many) ways to:
 
-- fabricate a custom cable
-   - soldered
+- modify an existing cable (change pin order in one connector), **OR**
+- fabricate a custom cable, with:
+   - soldering
    - crimped connectors
-   - lever nuts (Wago style)
- - modify an existing cable (change pin order at one end)
+   - lever nuts (example below)
 
 FTC Game Manual 1 allows this work, but teams must ensure high quality for robot competition all season.
+
+<p align="center">[[/images/060-adapter.png]]
+<br><i>image credit: <a href="https://github.com/texasdiaz" target="_blank">@texasdiaz</a></i></p>
 
 <i> To confirm these wiring instructions are correct, you could study the [**HuskyLens documentation**](https://wiki.dfrobot.com/HUSKYLENS_V1.0_SKU_SEN0305_SEN0336#target_3) and the [**REV Hub documentation**](https://docs.revrobotics.com/duo-control/sensors/i2c#wiring).  You will see the following "pinout" info:
 - HuskyLens **green** wire 1 ("T") SDA or data == REV Hub **white** wire 3 "SDA" or data
@@ -41,6 +46,9 @@ FTC Game Manual 1 allows this work, but teams must ensure high quality for robot
 - HuskyLens **black** wire 3 ("-") GND or ground == REV Hub **black** wire 1 "GND" or ground
 - HuskyLens **red** wire 4 ("+") VCC or +3.3-5VDC == REV Hub **red** wire 2 "3.3V" or Vcc
 </i>
+
+<p align="center">[[/images/070-ports.png]]
+<br><i>image credit: <a href="https://github.com/texasdiaz" target="_blank">@texasdiaz</a></i></p>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/HuskyLens-Intro-for-FTC/wiki#huskylens-intro-for-ftc]]</i><p>
 
@@ -108,13 +116,13 @@ Now you can test whether the HuskyLens can detect the AprilTag's position on the
 
 <p align="center">[[/images/230-3-tags-double.png]]<p>
 
-Here the HuskyLens was placed in a feasible position, about 10 inches from the mat, near the middle of the foam tile before the Spike-Mark tile.  The view does include the middle of all three Spike Marks.
+Here the HuskyLens was placed in a feasible position, about 10 inches from the mat, near the middle of the foam tile before the Spike-Mark tile.  The view **does include** the middle of all three Spike Marks.
 
 All three AprilTags were recognized:
 
 <p align="center">[[/images/235-DS-3-AprilTag.png]]<p>
 
-This validates the possibility that HuskyLens could recognize multiple trained objects -- useful for the Autonomous phase of the CENTERSTAGE game.
+This validates the possibility that HuskyLens could recognize a trained object in one of various known positions -- useful for the Autonomous phase of the CENTERSTAGE game.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/HuskyLens-Intro-for-FTC/wiki#huskylens-intro-for-ftc]]</i><p>
 
