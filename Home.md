@@ -116,13 +116,13 @@ Now you can test whether the HuskyLens can detect the AprilTag's position on the
 
 <p align="center">[[/images/230-3-tags-double.png]]<p>
 
-Here the HuskyLens was placed in a feasible position, about 10 inches from the mat, near the middle of the foam tile before the Spike-Mark tile.  The view does include the middle of all three Spike Marks.
+Here the HuskyLens was placed in a feasible position, about 10 inches from the mat, near the middle of the foam tile before the Spike-Mark tile.  The view **does include** the middle of all three Spike Marks.
 
 All three AprilTags were recognized:
 
 <p align="center">[[/images/235-DS-3-AprilTag.png]]<p>
 
-This validates the possibility that HuskyLens could recognize multiple trained objects -- useful for the Autonomous phase of the CENTERSTAGE game.
+This validates the possibility that HuskyLens could recognize a trained object in one of various known positions -- useful for the Autonomous phase of the CENTERSTAGE game.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/HuskyLens-Intro-for-FTC/wiki#huskylens-intro-for-ftc]]</i><p>
 
