@@ -38,7 +38,7 @@ This tutorial does **not** cover the (many) ways to:
 FTC Game Manual 1 allows this work, but teams must ensure high quality for robot competition all season.
 
 <p align="center">[[/images/060-adapter.png]]
-<br><i>image credit: @texasdiaz</i></p>
+<br><i>image credit: <a href="https://github.com/texasdiaz" target="_blank">@texasdiaz</a></i></p>
 
 <i> To confirm these wiring instructions are correct, you could study the [**HuskyLens documentation**](https://wiki.dfrobot.com/HUSKYLENS_V1.0_SKU_SEN0305_SEN0336#target_3) and the [**REV Hub documentation**](https://docs.revrobotics.com/duo-control/sensors/i2c#wiring).  You will see the following "pinout" info:
 - HuskyLens **green** wire 1 ("T") SDA or data == REV Hub **white** wire 3 "SDA" or data
@@ -48,7 +48,7 @@ FTC Game Manual 1 allows this work, but teams must ensure high quality for robot
 </i>
 
 <p align="center">[[/images/070-ports.png]]
-<br><i>image credit: @texasdiaz</i></p>
+<br><i>image credit: <a href="https://github.com/texasdiaz" target="_blank">@texasdiaz</a></i></p>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/HuskyLens-Intro-for-FTC/wiki#huskylens-intro-for-ftc]]</i><p>
 
