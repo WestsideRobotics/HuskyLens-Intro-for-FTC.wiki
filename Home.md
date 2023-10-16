@@ -11,7 +11,9 @@ v02 10-15-2023 added 2 wiring images from @texasdiaz
 
 ## Introduction
 
-This is a very basic tutorial for using [**HuskyLens**](https://www.dfrobot.com/product-1922.html) in FTC.
+This is a simple tutorial to introduce the use of [**HuskyLens**](https://www.dfrobot.com/product-1922.html) in FIRST Tech Challenge ([**FTC**](https://www.firstinspires.org/robotics/ftc)).
+
+<p align="center">[[/images/020-HuskyLens-dual.png]]<p>
 
 Basic support for this **vision sensor** was added to the FTC SDK version 9.0 in September 2023 with the CENTERSTAGE robot game kickoff.
 
@@ -106,7 +108,9 @@ The data includes:
 - size of Bounding Box, in pixels, with X and Y origins at the top left
 - center position of Bounding Box, in pixels
 
-The HuskyLens device screen is 320 x 240 pixels.  Thus the screen center is at position (160, 120).
+<i>The HuskyLens device screen is 320 x 240 pixels, with center at position (160, 120).</i>
+
+<i>**Congratulations!**</i>  At this point, you have validated the HuskyLens device, its connection to the REV Hub, and the Sample OpMode program.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/HuskyLens-Intro-for-FTC/wiki#huskylens-intro-for-ftc]]</i><p>
 
