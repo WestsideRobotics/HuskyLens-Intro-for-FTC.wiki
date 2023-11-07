@@ -11,7 +11,9 @@ v02 10-15-2023 added 2 wiring images from @texasdiaz
 
 ## Introduction
 
-This is a very basic tutorial for using [**HuskyLens**](https://www.dfrobot.com/product-1922.html) in FTC.
+This is a simple tutorial to introduce the use of [**HuskyLens**](https://www.dfrobot.com/product-1922.html) in FIRST Tech Challenge ([**FTC**](https://www.firstinspires.org/robotics/ftc)).
+
+<p align="center">[[/images/020-HuskyLens-dual.png]]<p>
 
 Basic support for this **vision sensor** was added to the FTC SDK version 9.0 in September 2023 with the CENTERSTAGE robot game kickoff.
 
@@ -106,7 +108,9 @@ The data includes:
 - size of Bounding Box, in pixels, with X and Y origins at the top left
 - center position of Bounding Box, in pixels
 
-The HuskyLens device screen is 320 x 240 pixels.  Thus the screen center is at position (160, 120).
+<i>The HuskyLens device screen is 320 x 240 pixels, with center at position (160, 120).</i>
+
+<i>**Congratulations!**</i>  At this point, you have validated the HuskyLens device, its connection to the REV Hub, and the Sample OpMode program.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/HuskyLens-Intro-for-FTC/wiki#huskylens-intro-for-ftc]]</i><p>
 
@@ -200,11 +204,11 @@ Again, your code can evaluate the size and location of any provided Bounding Box
 
 ## Competition Notes 
 
-### Team Prop
+### 1. Team Prop
 
 Now you are ready to experiment with color recognition of an actual Team Prop, also called a Team Game Element.  Study [**Game Manual 1**](https://www.firstinspires.org/resource-library/ftc/game-and-season-info) and the [**FTC Q&A**](https://ftc-qa.firstinspires.org/) for the Team Prop requirements.  Choose your shades of "red" and "blue" (see note below), and follow the same steps as above.
 
-### Color
+### 2. Color
 
 The above trained **blue object** is not the same shade of blue as the blue Spike Mark.  This difference increases the chance of a distinct and correct recognition of the object color.
 
@@ -216,13 +220,29 @@ The above trained **blue object** is not the same shade of blue as the blue Spik
 
 > "Light blue and pink are acceptable colors providing it is obvious to the field personnel which alliance the Team Prop belongs to."
 
-### Lighting
+### 3. Lighting
 
 The HuskyLens documentation provides a warning (shown above) that ambient lighting can impact recognition of a trained color.
 
 For this reason, competition training should ideally be done with the Team Prop (Team Game Element) on the Spike Mark, and the HuskyLens in its planned match start position, "on-robot".
 
 Also, the trained ambient lighting must be similar to expected match conditions.  This may suggest performing the final color-training as part of tournament or match set-up.  With practice, it could be done in a few seconds.
+
+### 4. Programming
+
+In this Sample OpMode, the main loop ends only upon touching the DS Stop button.  For competition, teams should **modify this code** in at least two ways:
+
+- for a significant recognition, take action or store key information -- inside the FOR loop
+
+- end the main loop based on your criteria, to continue the OpMode
+
+As an example, you might set a Boolean variable `isPropDetected` to `true`, if a significant recognition has occurred.
+
+You might also evaluate and store which randomized Spike Mark (red or blue tape stripe) holds the Team Prop.
+
+Regarding the main loop, it could end after the HuskyLens views all three Spike Marks, or after your code provides a high-confidence result. If the HuskyLens' view includes more than one Spike Mark position, perhaps the **Bounding Box** size(s) and location(s) could be useful.  Teams should consider how long to seek an acceptable recognition, and what to do otherwise.
+
+In any case, the OpMode should exit the main loop and continue running, using any stored information.  More suggestions (from a previous season) are [**here**](https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#modify-for-autonomous).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/HuskyLens-Intro-for-FTC/wiki#huskylens-intro-for-ftc]]</i><p>
 
