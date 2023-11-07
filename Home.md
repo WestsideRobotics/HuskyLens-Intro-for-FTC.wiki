@@ -7,17 +7,19 @@ v01 10-15-2023 posted first draft
 
 v02 10-15-2023 added 2 wiring images from @texasdiaz
 
+v03 11-06-2023 add multi-color training and programming, per D. Diaz request
+
 -->
 
 ## Introduction
 
-This is a simple tutorial to introduce the use of [**HuskyLens**](https://www.dfrobot.com/product-1922.html) in FIRST Tech Challenge ([**FTC**](https://www.firstinspires.org/robotics/ftc)).
+This is a simple tutorial to introduce the use of [**HuskyLens**](https://www.dfrobot.com/product-1922.html) in FIRST Tech Challenge ([**FTC**](https://www.firstinspires.org/robotics/ftc)), for teams that **already decided** to explore its potential.
 
 <p align="center">[[/images/020-HuskyLens-dual.png]]<p>
 
 Basic support for this **vision sensor** was added to the FTC SDK version 9.0 in September 2023 with the CENTERSTAGE robot game kickoff.
 
-HuskyLens makes extensive use of **on-board programming** to perform AI-assisted learning, vision processing and recognition.  It plugs into an **I2C sensor** port of a REV Control Hub or REV Expansion Hub.
+HuskyLens uses **on-board programming** to perform AI-assisted learning, vision processing and recognition.  It plugs into an **I2C sensor port** of a REV Control Hub or REV Expansion Hub.
 
 HuskyLens is **not a USB webcam**, and **does not use** the FTC [VisionPortal](https://ftc-docs.firstinspires.org/en/latest/apriltag/vision_portal/visionportal_overview/visionportal-overview.html) software or the FTC [Machine Learning](https://ftc-docs.firstinspires.org/en/latest/ftc_ml/index.html) software.
 
@@ -37,7 +39,7 @@ This tutorial does **not** cover the (many) ways to:
    - crimped connectors
    - lever nuts (example below)
 
-FTC Game Manual 1 allows this work, but teams must ensure high quality for robot competition all season.
+FTC [**Game Manual 1**](https://www.firstinspires.org/resource-library/ftc/game-and-season-info) allows this work, but teams must ensure high quality for robot competition all season.
 
 <p align="center">[[/images/060-adapter.png]]
 <br><i>image credit: <a href="https://github.com/texasdiaz" target="_blank">@texasdiaz</a></i></p>
@@ -56,7 +58,9 @@ FTC Game Manual 1 allows this work, but teams must ensure high quality for robot
 
 ## Configuration
 
-Plug the HuskyLens into a REV Hub I2C port, using your new adapter cable.  The REV Hub probably has a built-in IMU, using I2C Port 0 on Bus 0 (labeled "0" on the Hub).  Consider plugging into any **other** I2C Bus (labeled 1, 2 or 3), to avoid (unlikely) overload of data traffic.
+Plug the HuskyLens into a REV Hub I2C port, using your new adapter cable.  The I2C connections labeled **Bus 1, 2 or 3** are suggested, to avoid (unlikely) overload of data traffic.
+
+<i>The label 0 (zero) is I2C Bus 0, which likely has a **built-in IMU** on its Port 0.  An I2C Bus can contain multiple I2C Ports, sharing traffic.</i>
 
 On the Driver Station, touch the three-dots menu, and `Configure Robot`.
 
@@ -92,7 +96,7 @@ Notice the default algorithm here is `TAG_RECOGNITION`, which simply detects any
 
 <i>For AprilTag recognition and navigation, FTC teams may find much more value from a UVC webcam and the FTC [**VisionPortal**](https://ftc-docs.firstinspires.org/en/latest/apriltag/vision_portal/visionportal_overview/visionportal-overview.html) software.  An FTC robot may use HuskyLens **and** USB webcams.</i>
 
-Click `Save OpMode`, then select and run this Opmode from the Driver Station.  After touching the Start arrow, point the HuskyLens at any AprilTag from the common 36h11 family:
+Click `Save OpMode`, then select and run this OpMode from the Driver Station.  After touching the Start arrow, point the HuskyLens at any AprilTag from the common 36h11 family:
 
 <p align="center">[[/images/210-AprilTag-double.png]]<p>
 
@@ -105,8 +109,8 @@ Here's the corresponding DS Telemetry:
 The data includes:
 - number of objects (called "blocks") detected
 - ID code of object (might not be correct or meaningful)
-- size of Bounding Box, in pixels, with X and Y origins at the top left
-- center position of Bounding Box, in pixels
+- size of Bounding Box, in pixels
+- center position of Bounding Box, in pixels, with (X, Y) origin at the top left
 
 <i>The HuskyLens device screen is 320 x 240 pixels, with center at position (160, 120).</i>
 
@@ -130,9 +134,9 @@ This validates the possibility that HuskyLens could recognize a trained object i
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/HuskyLens-Intro-for-FTC/wiki#huskylens-intro-for-ftc]]</i><p>
 
-## Color Training
+## Single Color Training
 
-Soon you will try a different algorithm called `COLOR_RECOGNITION`.  But first you need the HuskyLens to "learn" a color, using its built-in AI feature.
+Soon you will try a different algorithm called `COLOR_RECOGNITION`.  But first you need the HuskyLens to "learn" a single color, using its built-in AI feature.
 
 Choose any object, about 3 to 4 inches in size, that's completely one color -- any color.  Here we use a flat square beverage coaster (LEGO!), with a uniform **red color**.
 
@@ -142,7 +146,7 @@ Place this object in the position and lighting that you expect to use for detect
 
 In the above image, the trained color is shown as **`Color:ID1`** with a rectangular Bounding Box.  The following steps describe how to do this training.
 
-<i>The **HuskyLens instructions** for learning a color are [**posted online**](https://wiki.dfrobot.com/HUSKYLENS_V1.0_SKU_SEN0305_SEN0336#target_19).  You could try to follow those, or use the equivalent description here.</i>
+<i>The **HuskyLens instructions** for learning a color are [**posted online**](https://wiki.dfrobot.com/HUSKYLENS_V1.0_SKU_SEN0305_SEN0336#target_19).  You could try to follow those, or use the equivalent description here.  Some practice may be required!</i>
 
 On the top of the HuskyLens, the wheel at the left side is called the **Function button** (actually a dial and button).  At the right side is the small **Learning button**.
 
@@ -162,6 +166,8 @@ As shown above, the trained color will be shown on-screen as **`Color:ID1`** wit
 
 If you want to do this over again, short-press the Learning button, then short-press again to **Forget** the learned color(s).  This will make the plus-sign "+" icon appear again.  Aim the plus-sign at the center of the color area, and repeat the learning (long-press the Learning button).  Release and let the time-out finish.
 
+This section showed how to train a single color.  After completing this tutorial, you may wish to train **two colors** (e.g. a Red shade and a Blue shade).  This is described near the end of this tutorial.
+
 <i>HuskyLens documentation refers to the color zone as a "block" of color.  This is not the same as a physical block or cube.  HuskyLens uses the same word "block" for recognitions.</i>
 
 Note the official warning:
@@ -170,7 +176,7 @@ Note the official warning:
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/HuskyLens-Intro-for-FTC/wiki#huskylens-intro-for-ftc]]</i><p>
 
-## Color Detection
+## Single Color Detection
 
 Aim the HuskyLens at one or more of your color-trained objects.
 
@@ -246,6 +252,92 @@ In any case, the OpMode should exit the main loop and continue running, using an
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/HuskyLens-Intro-for-FTC/wiki#huskylens-intro-for-ftc]]</i><p>
 
+## Multi-Color Training
+
+After completing the above tutorial with a single trained color, you may wish to train **two colors** (e.g. a Red shade and a Blue shade).
+
+This would avoid the need for multiple color-training sessions during an FTC tournament.  With single-color, you would train for Red before playing an FTC match as Red Alliance, and train for Blue before playing as Blue Alliance.
+
+With multi-color, your Red-Alliance Autonomous OpMode could seek Red as **`Color:ID1`**, for example, and your Blue-Alliance Autonomous OpMode could seek Blue as **`Color:ID2`**.
+
+<i>The **HuskyLens instructions** for learning multiple colors are [**posted online**](https://wiki.dfrobot.com/HUSKYLENS_V1.0_SKU_SEN0305_SEN0336#target_19).  You could try to follow those, or use the equivalent description here.  Again, some practice may be required!</i>
+
+Reminder: on the top of the HuskyLens, the wheel at the left side is called the **Function button** (actually a dial and button).  At the right side is the small **Learning button**.
+
+**<i>Step 1.</i>** Dial the Function button to the right or left until **"Color Recognition"** is displayed at the bottom of the screen.
+
+**Long press** (press and hold) the Function button to select Color Recognition.
+
+**<i>Step 2.</i>** This brings up the next menu, containing the choice "Learn Multiple".  If needed, dial the Function button to highlight "Learn Multiple".
+
+**Short press** (press and release) the Function button to select Learn Multiple.
+
+This brings up the OFF-ON slider bar for "Learn Multiple".  If needed, dial the Function Button to move the blue square to the **right side** of the blue slider bar.  See yellow arrow:
+
+<p align="center">[[/images/340-Husky-Learn Multiple.png]]<p>
+
+**Short press** the Function button to set "Learn Multiple" to **ON**.
+
+**<i>Step 3.</i>** Dial the Function button to the left, and **short press** to select "Save & Return".
+
+At the screen prompt "Do you want to save the parameters?" or "Do you save data?", **short press** the Function button to select "Yes".  This saves the mode (again) as "Learn Multiple" and exits the settings menu.
+
+Now ready for learning!
+
+**<i>Step 4.</i>** As before, point the plus-sign "+" icon in the center of the HuskyLens screen at your object's main color area.  A **white frame** appears on the screen, targeting the main color.  Aim the HuskyLens so the white frame includes only the target color.
+
+With the main color framed, **long press** (press and hold) the small **Learning button** (right side). A **yellow frame** appears on the screen, indicating that HuskyLens is learning the color.
+
+During this long press, move the HuskyLens while pointing at the color area, to let HuskyLens learn the color from various distances and angles. Then, release the Learning button to complete learning that color.  
+
+The long-press learning period can last for just a few seconds.  After releasing the Learning button, **`Color:ID1`** is now trained, with its label shown on-screen.  Easy!
+
+<p align="center">[[/images/240-red-color-ID.png]]<p>
+
+**<i>Step 5.</i>** As prompted on the screen, **short press** the Learning button again (before the 5-second time-out).  This prepares for learning the next color.
+
+**<i>Step 6.</i>** Point the lens at your second color, and repeat the previous Step 4.  Namely, **long press** the Learning button, aim and move, then **release** to complete learning that color.
+
+Now **`Color:ID2`**  is trained, with its label shown on-screen.
+
+**<i>Step 7.</i>** As prompted, **short press** the "other" button, the Function button.   Or, allow the 5-second time-out to complete.   In either case, this completes the multi-color training.  All done!
+
+<p align="center">[[/images/360-two-colors.png]]<p>
+
+If you want to do all this **over again**, short-press the Learning button, then (as prompted) short-press again to **`Forget` all of the learned colors**.
+
+This makes the plus-sign "+" icon appear again.  Repeat the above, from Step 4, to train colors again.
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/HuskyLens-Intro-for-FTC/wiki#huskylens-intro-for-ftc]]</i><p>
+
+## Multi-Color Detection
+
+For your OpMode code to read **`Color:ID2`**, for example, the Algorithm must be set to `COLOR_RECOGNITION` and the field `HuskyLens.Block.id` will be **the value 2**.  This can be seen in the Telemetry portion of the Sample OpMode you used above.
+
+<p align="center">[[/images/400-Blocks-Color-ID.png]]<p>
+
+Here's the DS Telemetry from the Sample OpMode used above for single color, **with no coding changes**:
+
+<p align="center">[[/images/420-2-color-telemetry.png]]<p>
+
+Now there are two trained and recognized colors, with ID Codes 1 and 2 -- see yellow arrow above.
+
+These two lines of Telemetry are generated in different cycles of the same FOR Loop.  They display together, since the `Telemetry.update` Block appears **after** the FOR Loop has completed all of its cycles.  Namely, the FOR Loop has processed each HuskyLens "color block" in the `List` of HuskyLens "blocks".
+
+In Java, you might read the ID value as:
+
+```java
+HuskyLens.Block myHuskyLensBlock;
+
+int thisColorID = myHuskyLensBlock.id;         // inside the FOR loop
+```
+
+The color ID numbers are assigned **in order of training**.  You cannot renumber these later, so plan your training and OpMode coding to agree with each other.
+
+<i>**Advanced tip:** If your color recognition is heavily affected by ambient lighting, you could try training your object in various lighting conditions **as different HuskyLens colors**.  Namely, the Red-shade Team Prop could be trained as **`Color:ID1`** in bright light, and trained as **`Color:ID2`** in dim light or shadow.  Your OpMode could accept **either** Color ID (1 or 2) as "Red".  Likewise, Blue shades could have Color IDs 3 and 4.</i>
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/HuskyLens-Intro-for-FTC/wiki#huskylens-intro-for-ftc]]</i><p>
+
 ## Object Training
 
 This tutorial ends with HuskyLens **color training**.  Now you are familiar with the basic steps for HuskyLens operation, training, and FTC programming.
@@ -262,4 +354,3 @@ Best of luck this season!
 ============
 
 <i>Questions, comments and corrections to westsiderobotics@verizon.net</i>
-
