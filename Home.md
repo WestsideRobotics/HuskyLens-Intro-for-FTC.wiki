@@ -202,7 +202,7 @@ Save this OpMode, then select and run it on the Driver Station.  Make sure the a
 
 As shown above, the OpMode provides the size and location of the white Bounding Boxes (called "blocks").  This is done in a **FOR loop**; multiple recognitions are processed one at at time.
 
-<i>In the Java sample OpMode, **inside the FOR loop**, you could save or evaluate **specific** info for the currently recognized Bounding Box: `blocks[i].width`, `blocks[i].height`, and (for the Box's center) `blocks[i].x` and `blocks[i].y`.  The Color ID `blocks[i].id` is always 1 here, for single-color detection.  These values have Java type `int`.</i>
+<i>In the Java sample OpMode, **inside the FOR loop**, you could save or evaluate **specific** info for the currently recognized Bounding Box: `blocks[i].width`, `blocks[i].height`, `blocks[i].left`, `blocks[i].top`, and (for the Box's center) `blocks[i].x` and `blocks[i].y`.  The Color ID `blocks[i].id` is always 1 here, for single-color detection.  These values have Java type `int`.</i>
 
 Even if your Team Prop's color closely matches the color of the red or blue Spike Mark, you could write OpMode code to reject the narrow shape (aspect ratio) of an empty Spike Mark's Bounding Box.
 
@@ -341,7 +341,7 @@ int thisColorID = blocks[i].id;                      // save the current recogni
 telemetry.addData("This Color ID", thisColorID);     // display that Color ID
 ```
 
-<i>Besides `.id`, other Java fields are available for the currently recognized Bounding Box: `.width`, `.height`, `.x` and `.y` (center location).</i>
+<i>Besides `.id`, other Java fields are available for the currently recognized Bounding Box: `.width`, `.height`, `.left`, `.top`, plus `.x` and `.y` (center location).</i>
 
 The color ID numbers are assigned **in order of training**.  You cannot renumber these later, so plan your training and OpMode coding to agree with each other.
 
