@@ -9,6 +9,8 @@ v02 10-15-2023 added 2 wiring images from @texasdiaz
 
 v03 11-06-2023 add multi-color training and programming, per D. Diaz request
 
+v04 11-16-2023 added more comments for Java users
+
 -->
 
 ## Introduction
@@ -82,7 +84,7 @@ Confirm that your new configuration is shown on-screen as the active configurati
 
 Connect your programming computer to the Robot Controller, and open the programming software.  This tutorial uses **FTC Blocks**.
 
-<i>**OnBot Java** and **Android Studio** users will be able to follow along, since the Java Sample OpMode is the same.</i>
+<i>**OnBot Java** and **Android Studio** users can easily follow along, since the Java Sample OpMode uses the same programming logic and is well commented.</i>
 
 In FTC Blocks, create a new OpMode using the sample called "SensorHuskyLens":
 
@@ -187,6 +189,12 @@ As shown above, the HuskyLens should recognize and label your colored objects wi
 In the programming software (same OpMode), now select a different algorithm called `COLOR_RECOGNITION`:
 
 <p align="center">[[/images/245-Color-Algorithm-Blocks.png]]<p>
+
+<i>In the Java sample OpMode, change the algorithm selection as follows:</i>
+
+```java
+huskyLens.selectAlgorithm(HuskyLens.Algorithm.COLOR_RECOGNITION);
+```
 
 Save this OpMode, then select and run it on the Driver Station.  Make sure the active configuration includes the HuskyLens.
 
@@ -324,13 +332,14 @@ Now there are two trained and recognized colors, with ID Codes 1 and 2 -- see ye
 
 These two lines of Telemetry are generated in different cycles of the same FOR Loop.  They display together, since the `Telemetry.update` Block appears **after** the FOR Loop has completed all of its cycles.  Namely, the FOR Loop has processed each HuskyLens "color block" in the `List` of HuskyLens "blocks".
 
-In Java, you might read the ID value as:
+<i>In the Java sample OpMode, add these lines **inside the FOR loop**:</i>
 
 ```java
-HuskyLens.Block myHuskyLensBlock;
-
-int thisColorID = myHuskyLensBlock.id;         // inside the FOR loop
+int thisColorID = blocks[i].id;                      // save the current recognition's Color ID
+telemetry.addData("This Color ID", thisColorID);     // display that Color ID
 ```
+
+<i>Besides `.id`, other Java fields are available for the Bounding Box: `.width`, `.height`, `.x` and `.y` (center location).</i>
 
 The color ID numbers are assigned **in order of training**.  You cannot renumber these later, so plan your training and OpMode coding to agree with each other.
 
